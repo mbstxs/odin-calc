@@ -1,0 +1,24 @@
+body {
+    margin: 0;
+    background-color: #555;
+    font-size: 24px;
+}
+
+.cont {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calc-cont {
+    border: 3px solid #000;
+}
+
+#calc-input {
+    text-align: right;
+    font-size: 24px;
+    height: 42px;
+    outline: none;
+    border: none;
+}
