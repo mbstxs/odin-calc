@@ -4,6 +4,13 @@ body {
     font-size: 24px;
 }
 
+button {
+    border: 1px solid #999;
+    outline: none;
+    background-color: #000;
+    color: #fff;
+}
+
 .cont {
     height: 100vh;
     display: flex;
@@ -21,4 +28,37 @@ body {
     height: 42px;
     outline: none;
     border: none;
+}
+
+#calc-btn {
+    width: 100%;
+}
+
+.btn-cont {
+    display: flex;
+    height: 48px;
+    width: 100%;
+    font-size: 24px;
+}
+
+.op-btn {
+    background-color: rgb(141, 19, 240);
+    width: 30%;
+    font-size: 24px;
+    text-align: center;
+}
+
+.right-cont {
+    display: flex;
+    width: 100%;
+}
+
+.clear-btn,
+.num-btn {
+    width: 100%;
+    height: 100%;
+}
+
+.float-btn {
+    width: 48.5%;
 }
