@@ -4,6 +4,13 @@ const floatBtn = document.querySelector(".float-btn");
 const numBtns = document.querySelectorAll(".num-btn");
 const opBtns = document.querySelectorAll(".op-btn");
 
+input.focus()
+
+input.addEventListener("keyup", (e) => {
+    if (e.keyCode === 13)
+        operate(input.value)
+})
+
 for (let i = 0; i < numBtns.length; i++) {
     numBtns[i].addEventListener("click", () => {
         input.value += numBtns[i].textContent;
@@ -17,7 +24,9 @@ for (let i = 0; i < opBtns.length - 1; i++) {
 }
 
 floatBtn.addEventListener("click", () => {
+    // if last value in input is space, '.' or operator OR input is empty disable the
     input.value += ".";
+    floatBtn.disabled = true
 });
 
 input.addEventListener("input", (e) => {
@@ -27,7 +36,10 @@ input.addEventListener("input", (e) => {
 opBtns[opBtns.length - 1].addEventListener("click", () => { operate(input.value) })
 
 clearBtn.addEventListener("click", () => {
-    input.value = "";
+    if (input.textContent === 'C')
+        input.value = "";
+    // else
+    // delete the char from the input
 });
 
 const validateOp = (operation) => {
@@ -35,10 +47,11 @@ const validateOp = (operation) => {
 };
 
 const parseValue = (value) => {
-    if (value.includes("."))
-        parseFloat(value);
+    if (value.includes(".")) {
+        return parseFloat(value);
+    }
     else
-        parseInt(value);
+        return parseInt(value);
 };
 
 const operate = (expression) => {
@@ -49,6 +62,7 @@ const operate = (expression) => {
     switch (operator) {
         case '+':
             input.value = parseValue(v1) + parseValue(v2);
+            clearBtn.textContent = 'C'
             break;
         case '-':
             input.value = parseValue(v1) - parseValue(v2);
@@ -56,7 +70,7 @@ const operate = (expression) => {
         case '×':
             input.value = parseValue(v1) * parseValue(v2);
             break;
-        case '+':
+        case '÷':
             input.value = parseValue(v1) / parseValue(v2);
             break;
         default:
