@@ -17,7 +17,7 @@ Marcelo Bastos
 
 ## How to Use 
 
-To view this project click [here](#)
+To view this project click [here](https://mbstxs.github.io/odin-calc/)
 
 ## Credits
 
