@@ -86,11 +86,16 @@ const operate = (expression) => {
             clearBtn.textContent = 'C'
             break;
         case '÷':
+            if (parseValue(v2) == 0) {
+                alert("can't divide by 0")
+                input.value = input.value.substring(0, input.value.length - 1)
+                break;
+            }
             input.value = (parseValue(v1) / parseValue(v2)).toFixed(2);
             clearBtn.textContent = 'C'
             break;
         default:
-            alert("expressao incorreta");
+            alert("incorrect expression");
             break;
     }
 };
