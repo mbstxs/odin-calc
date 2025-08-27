@@ -12,9 +12,9 @@ delBtn.style.fontSize = "20px";
 
 delBtn.addEventListener("click", () => {
     if (input.value[input.value.length - 1] === ' ')
-        input.value = input.value.substring(0, input.value.length - 3)
+        input.value = input.value.substring(0, input.value.length - 3);
     else
-        input.value = input.value.substring(0, input.value.length - 1)
+        input.value = input.value.substring(0, input.value.length - 1);
     isInputEmpty()
 });
 
@@ -22,7 +22,7 @@ input.focus()
 
 input.addEventListener("keyup", (e) => {
     if (e.keyCode === 13)
-        operate(input.value)
+        operate(input.value);
 })
 
 for (let i = 0; i < numBtns.length; i++) {
@@ -35,14 +35,19 @@ for (let i = 0; i < numBtns.length; i++) {
 for (let i = 0; i < opBtns.length - 1; i++) {
     opBtns[i].addEventListener("click", () => {
         input.value += " " + opBtns[i].textContent + " ";
+        floatBtn.disabled = false;
         isInputEmpty()
     })
 }
 
 floatBtn.addEventListener("click", () => {
-    // if last value in input is space, '.' or operator OR input is empty disable the
-    input.value += ".";
-    floatBtn.disabled = true
+    let lastInpt = input.value[input.value.length - 1]
+    if (lastInpt == " " || lastInpt == "." || lastInpt == "")
+        floatBtn.disabled = true;
+    else {
+        floatBtn.disabled = false;
+        input.value += ".";
+    }
 });
 
 const isInputEmpty = () => {
@@ -94,7 +99,7 @@ const operate = (expression) => {
         case '÷':
             if (parseValue(v2) == 0) {
                 alert("can't divide by 0")
-                input.value = input.value.substring(0, input.value.length - 1)
+                input.value = input.value.substring(0, input.value.length - 1);
                 break;
             }
             input.value = (parseValue(v1) / parseValue(v2)).toFixed(2);
