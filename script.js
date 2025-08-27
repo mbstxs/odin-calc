@@ -14,12 +14,14 @@ input.addEventListener("keyup", (e) => {
 for (let i = 0; i < numBtns.length; i++) {
     numBtns[i].addEventListener("click", () => {
         input.value += numBtns[i].textContent;
+        isInputEmpty()
     })
 }
 
 for (let i = 0; i < opBtns.length - 1; i++) {
     opBtns[i].addEventListener("click", () => {
         input.value += " " + opBtns[i].textContent + " ";
+        isInputEmpty()
     })
 }
 
@@ -29,17 +31,28 @@ floatBtn.addEventListener("click", () => {
     floatBtn.disabled = true
 });
 
-input.addEventListener("input", (e) => {
-    clearBtn.textContent = "Del"
+const isInputEmpty = () => {
+    if (input.value != "") {
+        clearBtn.textContent = "Del"
+    }
+};
+
+input.addEventListener("keyup", () => {
+    isInputEmpty()
 });
 
 opBtns[opBtns.length - 1].addEventListener("click", () => { operate(input.value) })
 
 clearBtn.addEventListener("click", () => {
-    if (input.textContent === 'C')
+    if (clearBtn.textContent == 'C')
         input.value = "";
-    // else
-    // delete the char from the input
+    else {
+        if (input.value[input.value.length - 1] === ' ') {
+            input.value = input.value.substring(0, input.value.length - 3)
+        } else {
+            input.value = input.value.substring(0, input.value.length - 1)
+        }
+    }
 });
 
 const validateOp = (operation) => {
@@ -66,12 +79,15 @@ const operate = (expression) => {
             break;
         case '-':
             input.value = (parseValue(v1) - parseValue(v2)).toFixed(2);
+            clearBtn.textContent = 'C'
             break;
         case '×':
             input.value = (parseValue(v1) * parseValue(v2)).toFixed(2);
+            clearBtn.textContent = 'C'
             break;
         case '÷':
             input.value = (parseValue(v1) / parseValue(v2)).toFixed(2);
+            clearBtn.textContent = 'C'
             break;
         default:
             alert("expressao incorreta");
