@@ -3,6 +3,20 @@ const clearBtn = document.querySelector(".clear-btn");
 const floatBtn = document.querySelector(".float-btn");
 const numBtns = document.querySelectorAll(".num-btn");
 const opBtns = document.querySelectorAll(".op-btn");
+const delCont = document.querySelector(".clear-btn").parentNode;
+const delBtn = document.createElement("button");
+delBtn.textContent = "del";
+delBtn.style.width = "48.5%";
+delBtn.style.fontSize = "20px";
+
+
+delBtn.addEventListener("click", () => {
+    if (input.value[input.value.length - 1] === ' ')
+        input.value = input.value.substring(0, input.value.length - 3)
+    else
+        input.value = input.value.substring(0, input.value.length - 1)
+    isInputEmpty()
+});
 
 input.focus()
 
@@ -33,26 +47,21 @@ floatBtn.addEventListener("click", () => {
 
 const isInputEmpty = () => {
     if (input.value != "") {
-        clearBtn.textContent = "Del"
+        delCont.appendChild(delBtn);
     }
+    if (input.value == "")
+        delCont.removeChild(delBtn);
+
 };
 
-input.addEventListener("keyup", () => {
+input.addEventListener("keyup", (e) => {
     isInputEmpty()
 });
 
 opBtns[opBtns.length - 1].addEventListener("click", () => { operate(input.value) })
 
 clearBtn.addEventListener("click", () => {
-    if (clearBtn.textContent == 'C')
-        input.value = "";
-    else {
-        if (input.value[input.value.length - 1] === ' ') {
-            input.value = input.value.substring(0, input.value.length - 3)
-        } else {
-            input.value = input.value.substring(0, input.value.length - 1)
-        }
-    }
+    input.value = "";
 });
 
 const validateOp = (operation) => {
@@ -75,15 +84,12 @@ const operate = (expression) => {
     switch (operator) {
         case '+':
             input.value = (parseValue(v1) + parseValue(v2)).toFixed(2);
-            clearBtn.textContent = 'C'
             break;
         case '-':
             input.value = (parseValue(v1) - parseValue(v2)).toFixed(2);
-            clearBtn.textContent = 'C'
             break;
         case '×':
             input.value = (parseValue(v1) * parseValue(v2)).toFixed(2);
-            clearBtn.textContent = 'C'
             break;
         case '÷':
             if (parseValue(v2) == 0) {
@@ -92,7 +98,6 @@ const operate = (expression) => {
                 break;
             }
             input.value = (parseValue(v1) / parseValue(v2)).toFixed(2);
-            clearBtn.textContent = 'C'
             break;
         default:
             alert("incorrect expression");
