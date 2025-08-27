@@ -61,17 +61,17 @@ const operate = (expression) => {
     let v2 = values[2];
     switch (operator) {
         case '+':
-            input.value = parseValue(v1) + parseValue(v2);
+            input.value = (parseValue(v1) + parseValue(v2)).toFixed(2);
             clearBtn.textContent = 'C'
             break;
         case '-':
-            input.value = parseValue(v1) - parseValue(v2);
+            input.value = (parseValue(v1) - parseValue(v2)).toFixed(2);
             break;
         case '×':
-            input.value = parseValue(v1) * parseValue(v2);
+            input.value = (parseValue(v1) * parseValue(v2)).toFixed(2);
             break;
         case '÷':
-            input.value = parseValue(v1) / parseValue(v2);
+            input.value = (parseValue(v1) / parseValue(v2)).toFixed(2);
             break;
         default:
             alert("expressao incorreta");
